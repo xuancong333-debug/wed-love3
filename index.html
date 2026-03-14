@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Love Shop</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+color:white;
+
+/* nền động */
+
+background:linear-gradient(-45deg,#ff9a9e,#fad0c4,#ffdde1,#ff4d6d);
+background-size:400% 400%;
+animation:bg 10s ease infinite;
+
+}
+
+@keyframes bg{
+
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+
+}
+
+/* menu */
+
+header{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px;
+background:rgba(0,0,0,0.3);
+
+}
+
+nav a{
+
+color:white;
+margin:10px;
+text-decoration:none;
+
+}
+
+/* shop */
+
+.shop{
+
+padding:40px;
+text-align:center;
+
+}
+
+/* sản phẩm */
+
+.products{
+
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:30px;
+
+}
+
+.card{
+
+background:white;
+color:black;
+width:220px;
+padding:20px;
+border-radius:15px;
+transition:0.3s;
+
+}
+
+.card:hover{
+
+transform:translateY(-10px) scale(1.05);
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+
+}
+
+.card img{
+
+width:100%;
+border-radius:10px;
+
+}
+
+/* button */
+
+button{
+
+padding:10px 20px;
+border:none;
+border-radius:20px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+
+}
+
+/* cart */
+
+.cart{
+
+position:fixed;
+right:20px;
+top:120px;
+background:white;
+color:black;
+padding:20px;
+border-radius:15px;
+width:260px;
+
+}
+
+/* thanh toán */
+
+.checkout{
+
+margin-top:40px;
+background:rgba(255,255,255,0.2);
+padding:30px;
+border-radius:20px;
+
+}
+
+input{
+
+width:80%;
+padding:10px;
+margin:10px;
+border-radius:10px;
+border:none;
+
+}
+
+/* hearts */
+
+.heart{
+
+position:fixed;
+color:red;
+animation:fall 5s linear infinite;
+
+}
+
+@keyframes fall{
+
+0%{transform:translateY(-10vh)}
+100%{transform:translateY(110vh)}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h2>💖 Valentine Love Shop</h2>
+
+<nav>
+
+<a href="#">Trang chủ</a>
+<a href="#">Sản phẩm</a>
+<a href="#">Thanh toán</a>
+
+</nav>
+
+</header>
+
+<div class="shop">
+
+<h2>Sản phẩm</h2>
+
+<div class="products">
+
+<!-- sản phẩm -->
+
+<div class="card">
+
+<img src="c:\Users\Admin\Downloads\Socola - Bán buôn socola - Socola tình yêu - Socola hà nội.jpg">
+
+<h3>Socola tình yêu</h3>
+
+<p>70k</p>
+
+<button onclick="add('Socola',150000)">Mua</button>
+
+</div>
+
+<div class="card">
+
+<img src="c:\Users\Admin\Downloads\Socola - Bán buôn socola - Socola tình yêu - Socola hà nội.jpg">
+
+<h3>Gấu bông</h3>
+
+<p>60k</p>
+
+<button onclick="add('Gấu bông',300000)">Mua</button>
+
+</div>
+
+<div class="card">
+
+<img src="c:\Users\Admin\Downloads\Букет «Трепетные чувства» из розовых роз в Москве купить с доставкой в Megaflowers (1).jpg">
+
+<h3>Bó hoa</h3>
+
+<p>50k-100k</p>
+
+<button onclick="add('Hoa hồng',120000)">Mua</button>
+
+</div>
+
+<div class="card">
+
+<img src="c:\Users\Admin\Downloads\Red Heart Shaped Gift Box with Satin Ribbon Bow, Romantic Valentine's Day Present.jpg">
+
+<h3>Hộp quà Valentine</h3>
+
+<p>150k</p>
+
+<button onclick="add('Hộp quà',250000)">Mua</button>
+
+</div>
+
+</div>
+
+<!-- GIỎ HÀNG -->
+
+<div class="cart">
+
+<h3>🛒 Giỏ hàng</h3>
+
+<ul id="cartList"></ul>
+
+<p>Tổng tiền: <span id="total">0</span></p>
+
+</div>
+
+<!-- THANH TOÁN -->
+
+<div class="checkout">
+
+<h2>Thanh toán</h2>
+
+<input id="name" placeholder="Tên người nhận">
+
+<input id="phone" placeholder="Số điện thoại">
+
+<input id="address" placeholder="Địa chỉ giao hàng">
+
+<p>Tổng tiền: <span id="payTotal">0</span></p>
+
+<h3>Quét QR thanh toán</h3>
+
+<img src="c:\Users\Admin\Downloads\929212124776685880.jpg" width="200">
+
+<br><br>
+
+<button onclick="confirmPayment()">Tôi đã thanh toán</button>
+
+</div>
+
+</div>
+
+<script>
+
+let cart=[]
+let total=0
+
+function add(name,price){
+
+cart.push({name,price})
+
+total+=price
+
+renderCart()
+
+}
+
+function renderCart(){
+
+let list=document.getElementById("cartList")
+
+list.innerHTML=""
+
+cart.forEach(item=>{
+
+let li=document.createElement("li")
+
+li.innerText=item.name+" "+item.price
+
+list.appendChild(li)
+
+})
+
+document.getElementById("total").innerText=total
+document.getElementById("payTotal").innerText=total
+
+}
+
+function confirmPayment(){
+
+let name=document.getElementById("name").value
+let phone=document.getElementById("phone").value
+let address=document.getElementById("address").value
+
+alert(
+"Đơn hàng đã gửi\n"+
+"Tên: "+name+"\n"+
+"SĐT: "+phone+"\n"+
+"Địa chỉ: "+address+"\n"+
+"Tổng tiền: "+total
+)
+
+cart=[]
+total=0
+renderCart()
+
+}
+
+/* trái tim */
+
+function heart(){
+
+let h=document.createElement("div")
+
+h.className="heart"
+
+h.innerHTML="❤️"
+
+h.style.left=Math.random()*100+"vw"
+
+h.style.fontSize=Math.random()*20+10+"px"
+
+document.body.appendChild(h)
+
+setTimeout(()=>{h.remove()},5000)
+
+}
+
+setInterval(heart,300)
+
+</script>
+
+</body>
+</html>
